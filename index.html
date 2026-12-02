@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saitos — Wiki &amp; Lore Oficial (v2.0)</title>
+  <style>
+    :root {
+      --bg: #0b0912;
+      --bg-card: #141022;
+      --bg-elevated: #1c1630;
+      --border: rgba(212, 175, 55, 0.22);
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --text: #f3effa;
+      --text-muted: #b3abc7;
+      --silver: #d6e4ff;
+      --gold: #f0c45d;
+      --era-silver-purple: #b57bff;
+      --era-platinum-red: #ff4d5a;
+      --violet: #9d6bff;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(181, 123, 255, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 15%, rgba(255, 77, 90, 0.13), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(240, 196, 93, 0.08), transparent 50%),
+        var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      padding-bottom: 64px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 11, 26, 0.92);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .brand h1 {
+      font-size: 1.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .brand span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .version-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--bg);
+      background: var(--gold);
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    nav button {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border-soft);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    nav button:hover,
+    nav button.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(240, 196, 93, 0.12);
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(28, 22, 48, 0.95), rgba(18, 13, 33, 0.95));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 32px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--silver);
+      background: rgba(214, 228, 255, 0.1);
+      border: 1px solid rgba(214, 228, 255, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero h2 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 78ch;
+      margin-bottom: 18px;
+    }
+
+    .eras-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .era-box {
+      background: rgba(11, 9, 18, 0.72);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .era-box.silver-era {
+      border-color: rgba(181, 123, 255, 0.55);
+      box-shadow: inset 0 0 0 1px rgba(181, 123, 255, 0.14);
+    }
+
+    .era-box.platinum-era {
+      border-color: rgba(255, 77, 90, 0.55);
+      box-shadow: inset 0 0 0 1px rgba(255, 77, 90, 0.14);
+    }
+
+    .era-box h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .era-silver {
+      color: var(--era-silver-purple);
+    }
+
+    .era-platinum {
+      color: var(--era-platinum-red);
+    }
+
+    .era-box p {
+      font-size: 0.9rem;
+      margin-bottom: 0;
+    }
+
+    section {
+      margin-top: 38px;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      color: var(--gold);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card.highlight-crimson {
+      border-color: rgba(255, 77, 90, 0.5);
+    }
+
+    .card.highlight-silver {
+      border-color: rgba(181, 123, 255, 0.48);
+    }
+
+    .card.highlight-gold {
+      border-color: rgba(240, 196, 93, 0.45);
+    }
+
+    .role-badge {
+      align-self: flex-start;
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(157, 107, 255, 0.16);
+      color: #d6c2ff;
+      border: 1px solid rgba(157, 107, 255, 0.35);
+    }
+
+    .role-badge.badge-silver {
+      background: rgba(181, 123, 255, 0.18);
+      color: #d8b8ff;
+      border-color: rgba(181, 123, 255, 0.45);
+    }
+
+    .role-badge.badge-platinum {
+      background: rgba(255, 77, 90, 0.18);
+      color: #ff9ba3;
+      border-color: rgba(255, 77, 90, 0.45);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+    }
+
+    
